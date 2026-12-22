@@ -41,3 +41,13 @@ export function getReplacements() {
     'process.env.TEST_ENV': s(process.env.TEST_ENV),
   }
 }
+
+export function getPublicReplacements() {
+  const {
+    __OAUTH_CLIENT_ID__: _oauthClientId,
+    __OAUTH_SECRET__: _oauthSecret,
+    ...publicReplacements
+  } = getReplacements()
+
+  return publicReplacements
+}
