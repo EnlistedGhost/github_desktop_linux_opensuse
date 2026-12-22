@@ -2,14 +2,14 @@ import * as path from 'path'
 import HtmlWebpackPlugin from 'html-webpack-plugin'
 import webpack from 'webpack'
 import merge from 'webpack-merge'
-import { getReplacements } from './app-info'
+import { getPublicReplacements } from './app-info'
 import { getDistArchitecture } from '../script/dist-info'
 import { getKoffiWebpackConfig } from '../script/webpack-koffi'
 
 export const externals = ['7zip']
 
 const outputDir = 'out'
-export const replacements = getReplacements()
+export const replacements = getPublicReplacements()
 
 const commonConfig: webpack.Configuration = {
   optimization: {
